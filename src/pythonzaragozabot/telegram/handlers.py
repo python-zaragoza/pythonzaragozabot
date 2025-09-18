@@ -21,7 +21,7 @@ async def start(update: Update, _context: ContextTypes.DEFAULT_TYPE) -> None:
     )
 
 
-def member_joined(
+def _member_joined(
     chat_member_update: ChatMemberUpdated,
 ) -> bool | None:
     logger.debug(f"Chat member update: {chat_member_update}")
@@ -41,7 +41,7 @@ async def greet_chat_members(
     if not update.chat_member or not update.effective_chat:
         return
 
-    has_joined = member_joined(update.chat_member)
+    has_joined = _member_joined(update.chat_member)
     if has_joined is None:
         logger.error("could not determine if member joined")
         return

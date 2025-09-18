@@ -13,7 +13,7 @@ dependencies = [
 ]
 
 [project.scripts]
-pythonzaragozabot = "pythonzaragozabot:main.main"
+pythonzaragozabot = "pythonzaragozabot:main"
 
 [build-system]
 requires = ["uv_build>=0.8.6,<0.9.0"]
