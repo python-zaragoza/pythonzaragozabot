@@ -7,10 +7,13 @@ authors = [
     { name = "ChromaMaster", email = "dev@vateletin.es" }
 ]
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "python-dotenv>=1.1.1",
+    "python-telegram-bot>=22.4",
+]
 
 [project.scripts]
-pythonzaragozabot = "pythonzaragozabot:main"
+pythonzaragozabot = "pythonzaragozabot:main.main"
 
 [build-system]
 requires = ["uv_build>=0.8.6,<0.9.0"]
