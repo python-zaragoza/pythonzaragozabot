@@ -4,6 +4,9 @@ default:
 run:
 	uv run pythonzaragozabot
 
+test:
+	uv run pytest -vv -x tests
+
 format:
 	uv run ruff format
 

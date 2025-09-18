@@ -2,6 +2,7 @@ from telegram import ChatMember, ChatMemberUpdated, ForceReply, Update
 from telegram.constants import ParseMode
 from telegram.ext import ContextTypes
 
+from pythonzaragozabot import config, handlers
 from pythonzaragozabot.log import logger
 
 
@@ -51,7 +52,11 @@ async def greet_chat_members(
     if not has_joined:
         return
 
+    greetings = handlers.greetings_message(member_name, config.greetings_msg_template())
+    if not greetings:
+        return
+
     await update.effective_chat.send_message(
-        f"Greetings {member_name}! Welcome!",
+        greetings,
         parse_mode=ParseMode.HTML,
     )
